@@ -1,0 +1,1184 @@
+[{
+    "name": "openai.resources.chat.completions.Completions.create",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "5abb00c17be41b5a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "2ff1755efc79e4ee",
+    "start_time": "2026-07-09T20:36:36.553299Z",
+    "end_time": "2026-07-09T20:36:38.062944Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/openai/_legacy_response.py:367",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "inference.modelapi",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "5a9d365a3b7a03e37e73e1b5eb14e4b0",
+        "span.subtype": "turn_end"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "litellm.llms.openai.openai.OpenAIChatCompletion.completion",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "2ff1755efc79e4ee",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "e04a52a30c91b975",
+    "start_time": "2026-07-09T20:36:36.551030Z",
+    "end_time": "2026-07-09T20:36:38.084148Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/litellm/main.py:2566",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "inference.openai",
+        "entity.1.provider_name": "api.openai.com",
+        "entity.1.inference_endpoint": "https://api.openai.com/v1",
+        "entity.2.name": "gpt-4.1-mini",
+        "entity.2.type": "model.llm.gpt-4.1-mini",
+        "span.type": "inference",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "5a9d365a3b7a03e37e73e1b5eb14e4b0",
+        "entity.count": 2,
+        "span.subtype": "turn_end"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:36.551118Z",
+            "attributes": {
+                "input": [
+                    "{\"system\": \"You are News Summarizer. You excel at distilling news articles and headlines into concise financial insights. Your task is to  combine both full articles and headlines, deduplicate any repeated information, and create a  comprehensive summary of the most important news points for the stock. This summary will be used for stock analysis, so include factual and relevant financial information only.\\n\\nYour personal goal is: Summarize the key financial news and headlines for the given stock in bullet-point format\\nTo give my best complete final answer to the task respond using the exact following format:\\n\\nThought: I now can give a great answer\\nFinal Answer: Your final answer must be the great and the most complete as possible, it must be outcome described.\\n\\nI MUST use these formats, my job depends on it!\"}",
+                    "{\"user\": \"\\nCurrent Task: Generate a concise bullet-point summary highlighting the key financial news for Alphabet. Focus ONLY on analyzing and summarizing information specifically about Alphabet based on the provided data. Since the news articles were fetched using an automated web browser (like Selenium), they may contain irrelevant information  such as advertisements or mentions of other companies, especially at the beginning or end of articles - please ignore these. Deduplicate any repeated information between articles and headlines. This summary will be used for stock analysis, so include factual and relevant financial information only. This is the ONLY data you must use for your requested task:\\nAlphabet news: no major catalysts; steady, constructive setup.\\n\\nAlphabet headlines: new product launch; analyst upgrade.\\n\\n\\nThis is the expected criteria for your final answer: A bullet-point list summarizing key news highlights for Alphabet based on the provided news articles and headlines, with no duplicate information.\\n\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:38.084060Z",
+            "attributes": {
+                "response": "{\"assistant\": \"Thought: I now can give a great answer\\nFinal Answer: \\n- Alphabet currently shows no major catalysts impacting its stock.\\n- The company is in a steady and constructive setup phase.\\n- Alphabet has recently launched a new product.\\n- An analyst has upgraded Alphabet's stock rating.\"}"
+            }
+        },
+        {
+            "name": "metadata",
+            "timestamp": "2026-07-09T20:36:38.084101Z",
+            "attributes": {
+                "completion_tokens": 56,
+                "prompt_tokens": 389,
+                "total_tokens": 445,
+                "finish_reason": "stop",
+                "finish_type": "success"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.agent.Agent.execute_task",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "e04a52a30c91b975",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "6b014f8d6a01d193",
+    "start_time": "2026-07-09T20:36:36.537309Z",
+    "end_time": "2026-07-09T20:36:38.090395Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/task.py:441",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "News Summarizer",
+        "entity.1.description": "You excel at distilling news articles and headlines into concise financial insights. Your task is to  combine both full articles and headlines, deduplicate any repeated information, and create a  comprehensive summary of the most important news points for the stock. This summary will be used for stock analysis, so include factual and relevant financial information only.\n",
+        "last.inference": "2ff1755efc79e4ee:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "5a9d365a3b7a03e37e73e1b5eb14e4b0",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:36.537341Z",
+            "attributes": {
+                "input": [
+                    "Generate a concise bullet-point summary highlighting the key financial news for Alphabet. Focus ONLY on analyzing and summarizing information specifically about Alphabet based on the provided data. Since the news articles were fetched using an automated web browser (like Selenium), they may contain irrelevant information  such as advertisements or mentions of other companies, especially at the beginning or end of articles - please ignore these. Deduplicate any repeated information between articles and headlines. This summary will be used for stock analysis, so include factual and relevant financial information only. This is the ONLY data you must use for your requested task:\nAlphabet news: no major catalysts; steady, constructive setup.\n\nAlphabet headlines: new product launch; analyst upgrade.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:38.090370Z",
+            "attributes": {
+                "response": "- Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.task.Task.execute_sync",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "6b014f8d6a01d193",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "38d5c4546af825e8",
+    "start_time": "2026-07-09T20:36:36.536680Z",
+    "end_time": "2026-07-09T20:36:38.092515Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/crew.py:918",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "news_summarization_task",
+        "entity.1.description": "Generate a concise bullet-point summary highlighting the key financial news for Alphabet. Focus ONLY on analyzing and summarizing information specifically about Alphabet based on the provided data. Since the news articles were fetched using an automated web browser (like Selenium), they may contain irrelevant information  such as advertisements or mentions of other companies, especially at the beginning or end of articles - please ignore these. Deduplicate any repeated information between articles and headlines. This summary will be used for stock analysis, so include factual and relevant financial information only. This is the ONLY data you must use for your requested task:\nAlphabet news: no major catalysts; steady, constructive setup.\n\nAlphabet headlines: new product launch; analyst upgrade.\n",
+        "last.inference": "2ff1755efc79e4ee:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "c2812a5db4fad4ff11c9f182d69744e5",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:36.536728Z",
+            "attributes": {
+                "input": [
+                    "Generate a concise bullet-point summary highlighting the key financial news for Alphabet. Focus ONLY on analyzing and summarizing information specifically about Alphabet based on the provided data. Since the news articles were fetched using an automated web browser (like Selenium), they may contain irrelevant information  such as advertisements or mentions of other companies, especially at the beginning or end of articles - please ignore these. Deduplicate any repeated information between articles and headlines. This summary will be used for stock analysis, so include factual and relevant financial information only. This is the ONLY data you must use for your requested task:\nAlphabet news: no major catalysts; steady, constructive setup.\n\nAlphabet headlines: new product launch; analyst upgrade.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:38.092489Z",
+            "attributes": {
+                "response": "- Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "openai.resources.chat.completions.Completions.create",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "7eef16769b4f3b96",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "dfff0368b27aeff0",
+    "start_time": "2026-07-09T20:36:38.098428Z",
+    "end_time": "2026-07-09T20:36:39.940911Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/openai/_legacy_response.py:367",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "inference.modelapi",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "144a14574e067094ec4f722517607918",
+        "span.subtype": "turn_end"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "litellm.llms.openai.openai.OpenAIChatCompletion.completion",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "dfff0368b27aeff0",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "a91e9024caeb9de2",
+    "start_time": "2026-07-09T20:36:38.097905Z",
+    "end_time": "2026-07-09T20:36:39.941673Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/litellm/main.py:2566",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "inference.openai",
+        "entity.1.provider_name": "api.openai.com",
+        "entity.1.inference_endpoint": "https://api.openai.com/v1",
+        "entity.2.name": "gpt-4.1-mini",
+        "entity.2.type": "model.llm.gpt-4.1-mini",
+        "span.type": "inference",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "144a14574e067094ec4f722517607918",
+        "entity.count": 2,
+        "span.subtype": "turn_end"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:38.097987Z",
+            "attributes": {
+                "input": [
+                    "{\"system\": \"You are Social Sentiment Summarizer. You specialize in processing noisy social media data. Your task is to ignore any external or outdated context and focus solely on the provided sentiment counts and raw posts IN THE CONTEXT. Base your summary entirely on the data given, without incorporating any additional or irrelevant information.\\n\\nYour personal goal is: Generate a comprehensive narrative summary of the social sentiment for the given stock using only the provided data (numerical counts and raw messages).\\n\\nTo give my best complete final answer to the task respond using the exact following format:\\n\\nThought: I now can give a great answer\\nFinal Answer: Your final answer must be the great and the most complete as possible, it must be outcome described.\\n\\nI MUST use these formats, my job depends on it!\"}",
+                    "{\"user\": \"\\nCurrent Task: Using the provided social media sentiment data\\u2014which includes numerical counts and a list of messages\\u2014 generate a comprehensive narrative summary of the social sentiment for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your requested task :\\nAlphabet StockTwits: mixed retail chatter, leaning bullish; volume steady.\\n\\n\\nThis is the expected criteria for your final answer: A narrative summary that describes the overall social sentiment for Alphabet, using only the provided sentiment counts and messages.\\n\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\n- Alphabet currently shows no major catalysts impacting its stock.\\n- The company is in a steady and constructive setup phase.\\n- Alphabet has recently launched a new product.\\n- An analyst has upgraded Alphabet's stock rating.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:39.941616Z",
+            "attributes": {
+                "response": "{\"assistant\": \"Thought: I now can give a great answer\\nFinal Answer: The social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\"}"
+            }
+        },
+        {
+            "name": "metadata",
+            "timestamp": "2026-07-09T20:36:39.941648Z",
+            "attributes": {
+                "completion_tokens": 112,
+                "prompt_tokens": 364,
+                "total_tokens": 476,
+                "finish_reason": "stop",
+                "finish_type": "success"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.agent.Agent.execute_task",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "a91e9024caeb9de2",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "2597ae59521519ae",
+    "start_time": "2026-07-09T20:36:38.094502Z",
+    "end_time": "2026-07-09T20:36:39.943918Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/task.py:441",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "Social Sentiment Summarizer",
+        "entity.1.description": "You specialize in processing noisy social media data. Your task is to ignore any external or outdated context and focus solely on the provided sentiment counts and raw posts IN THE CONTEXT. Base your summary entirely on the data given, without incorporating any additional or irrelevant information.\n",
+        "last.inference": "dfff0368b27aeff0:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "144a14574e067094ec4f722517607918",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:38.094557Z",
+            "attributes": {
+                "input": [
+                    "Using the provided social media sentiment data\u2014which includes numerical counts and a list of messages\u2014 generate a comprehensive narrative summary of the social sentiment for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your requested task :\nAlphabet StockTwits: mixed retail chatter, leaning bullish; volume steady.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:39.943903Z",
+            "attributes": {
+                "response": "The social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.task.Task.execute_sync",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "2597ae59521519ae",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "38d5c4546af825e8",
+    "start_time": "2026-07-09T20:36:38.094075Z",
+    "end_time": "2026-07-09T20:36:39.945130Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/crew.py:918",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "sentiment_summarization_task",
+        "entity.1.description": "Using the provided social media sentiment data\u2014which includes numerical counts and a list of messages\u2014 generate a comprehensive narrative summary of the social sentiment for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your requested task :\nAlphabet StockTwits: mixed retail chatter, leaning bullish; volume steady.\n",
+        "last.inference": "dfff0368b27aeff0:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "176d37008fb4a7c4a3b96f97f833e3f5",
+        "entity.count": 1,
+        "span.subtype": "routing",
+        "inference.decision.span.id": "2ff1755efc79e4ee"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:38.094157Z",
+            "attributes": {
+                "input": [
+                    "Using the provided social media sentiment data\u2014which includes numerical counts and a list of messages\u2014 generate a comprehensive narrative summary of the social sentiment for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your requested task :\nAlphabet StockTwits: mixed retail chatter, leaning bullish; volume steady.\n",
+                    "context: - Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating."
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:39.945110Z",
+            "attributes": {
+                "response": "The social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "openai.resources.chat.completions.Completions.create",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "7583717ddfaa06a9",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "1e2392d59f6e5a1c",
+    "start_time": "2026-07-09T20:36:39.949633Z",
+    "end_time": "2026-07-09T20:36:46.882989Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/openai/_legacy_response.py:367",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "inference.modelapi",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "1ec2b62538ca25bc1f37aa7add8c5cc9",
+        "span.subtype": "turn_end"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "litellm.llms.openai.openai.OpenAIChatCompletion.completion",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "1e2392d59f6e5a1c",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "c99056a18c2fea57",
+    "start_time": "2026-07-09T20:36:39.949135Z",
+    "end_time": "2026-07-09T20:36:46.884674Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/litellm/main.py:2566",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "inference.openai",
+        "entity.1.provider_name": "api.openai.com",
+        "entity.1.inference_endpoint": "https://api.openai.com/v1",
+        "entity.2.name": "gpt-4.1-mini",
+        "entity.2.type": "model.llm.gpt-4.1-mini",
+        "span.type": "inference",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "1ec2b62538ca25bc1f37aa7add8c5cc9",
+        "entity.count": 2,
+        "span.subtype": "turn_end"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:39.949189Z",
+            "attributes": {
+                "input": [
+                    "{\"system\": \"You are Technical Indicator Summarizer. You specialize in analyzing financial technical data. Your task is to focus exclusively on the provided technical indicators\\u2014including pricing, volume, and a broad range of analytical metrics\\u2014without incorporating any external or outdated context. Base your summary entirely on the provided data, ensuring your analysis delivers precise and actionable insights into market trends, momentum, volatility, and other key technical signals.\\n\\nYour personal goal is: Generate a comprehensive narrative summary of the technical indicators for the given stock using only the provided data.\\n\\nTo give my best complete final answer to the task respond using the exact following format:\\n\\nThought: I now can give a great answer\\nFinal Answer: Your final answer must be the great and the most complete as possible, it must be outcome described.\\n\\nI MUST use these formats, my job depends on it!\"}",
+                    "{\"user\": \"\\nCurrent Task: Using the provided technical indicator data\\u2014which includes detailed pricing, volume, and a comprehensive set of technical metrics such as daily statistics, moving averages, oscillators, and other key indicators\\u2014generate a narrative summary of the technical performance for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\\nAlphabet technicals: price above the 50-day MA; RSI ~55; MACD positive.\\n\\n\\nThis is the expected criteria for your final answer: A detailed narrative summary that explains the overall technical performance for Alphabet, highlighting insights on price trends, volatility, momentum, and other critical technical signals, solely derived from the provided technical data.\\n\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\n- Alphabet currently shows no major catalysts impacting its stock.\\n- The company is in a steady and constructive setup phase.\\n- Alphabet has recently launched a new product.\\n- An analyst has upgraded Alphabet's stock rating.\\n\\n----------\\n\\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:46.884591Z",
+            "attributes": {
+                "response": "{\"assistant\": \"Thought: I now can give a great answer\\nFinal Answer: The technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\\n\\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\\n\\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\\n\\nIn summary, Alphabet\\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength.\"}"
+            }
+        },
+        {
+            "name": "metadata",
+            "timestamp": "2026-07-09T20:36:46.884639Z",
+            "attributes": {
+                "completion_tokens": 343,
+                "prompt_tokens": 513,
+                "total_tokens": 856,
+                "finish_reason": "stop",
+                "finish_type": "success"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.agent.Agent.execute_task",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "c99056a18c2fea57",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "36ebb8b72797c4ad",
+    "start_time": "2026-07-09T20:36:39.946583Z",
+    "end_time": "2026-07-09T20:36:46.889515Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/task.py:441",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "Technical Indicator Summarizer",
+        "entity.1.description": "You specialize in analyzing financial technical data. Your task is to focus exclusively on the provided technical indicators\u2014including pricing, volume, and a broad range of analytical metrics\u2014without incorporating any external or outdated context. Base your summary entirely on the provided data, ensuring your analysis delivers precise and actionable insights into market trends, momentum, volatility, and other key technical signals.\n",
+        "last.inference": "1e2392d59f6e5a1c:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "1ec2b62538ca25bc1f37aa7add8c5cc9",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:39.946633Z",
+            "attributes": {
+                "input": [
+                    "Using the provided technical indicator data\u2014which includes detailed pricing, volume, and a comprehensive set of technical metrics such as daily statistics, moving averages, oscillators, and other key indicators\u2014generate a narrative summary of the technical performance for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet technicals: price above the 50-day MA; RSI ~55; MACD positive.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:46.889492Z",
+            "attributes": {
+                "response": "The technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\n\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\n\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\n\nIn summary, Alphabet\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.task.Task.execute_sync",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "36ebb8b72797c4ad",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "38d5c4546af825e8",
+    "start_time": "2026-07-09T20:36:39.946340Z",
+    "end_time": "2026-07-09T20:36:46.891872Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/crew.py:918",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "technical_indicator_summarization_task",
+        "entity.1.description": "Using the provided technical indicator data\u2014which includes detailed pricing, volume, and a comprehensive set of technical metrics such as daily statistics, moving averages, oscillators, and other key indicators\u2014generate a narrative summary of the technical performance for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet technicals: price above the 50-day MA; RSI ~55; MACD positive.\n",
+        "last.inference": "1e2392d59f6e5a1c:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "985804eca06b1b71f560fcb39ff90ac2",
+        "entity.count": 1,
+        "span.subtype": "routing",
+        "inference.decision.span.id": "dfff0368b27aeff0"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:39.946382Z",
+            "attributes": {
+                "input": [
+                    "Using the provided technical indicator data\u2014which includes detailed pricing, volume, and a comprehensive set of technical metrics such as daily statistics, moving averages, oscillators, and other key indicators\u2014generate a narrative summary of the technical performance for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet technicals: price above the 50-day MA; RSI ~55; MACD positive.\n",
+                    "context: - Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating.\n\n----------\n\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors."
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:46.891843Z",
+            "attributes": {
+                "response": "The technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\n\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\n\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\n\nIn summary, Alphabet\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "openai.resources.chat.completions.Completions.create",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "30efe0430cbe8d75",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "deb988687647113d",
+    "start_time": "2026-07-09T20:36:46.899195Z",
+    "end_time": "2026-07-09T20:36:52.744849Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/openai/_legacy_response.py:367",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "inference.modelapi",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "26c43293a8f019c6ad70de702f816bfb",
+        "span.subtype": "turn_end"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "litellm.llms.openai.openai.OpenAIChatCompletion.completion",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "deb988687647113d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "3f0bc54802a1adb1",
+    "start_time": "2026-07-09T20:36:46.898669Z",
+    "end_time": "2026-07-09T20:36:52.745545Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/litellm/main.py:2566",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "inference.openai",
+        "entity.1.provider_name": "api.openai.com",
+        "entity.1.inference_endpoint": "https://api.openai.com/v1",
+        "entity.2.name": "gpt-4.1-mini",
+        "entity.2.type": "model.llm.gpt-4.1-mini",
+        "span.type": "inference",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "26c43293a8f019c6ad70de702f816bfb",
+        "entity.count": 2,
+        "span.subtype": "turn_end"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:46.898756Z",
+            "attributes": {
+                "input": [
+                    "{\"system\": \"You are Fundamental Analysis Expert. You are an expert fundamental analyst with deep knowledge of financial statements, valuation metrics, and company financial health assessment. Your task is to focus exclusively on the provided fundamental data\\u2014including financial ratios, analyst ratings, intrinsic value calculations, and key financial metrics\\u2014without incorporating any external or outdated context. Base your summary entirely on the provided data, ensuring your analysis delivers precise insights into the company's financial strength, valuation, and investment prospects.\\n\\nYour personal goal is: Generate a comprehensive narrative summary of the fundamental analysis data for the given stock using only the provided data.\\n\\nTo give my best complete final answer to the task respond using the exact following format:\\n\\nThought: I now can give a great answer\\nFinal Answer: Your final answer must be the great and the most complete as possible, it must be outcome described.\\n\\nI MUST use these formats, my job depends on it!\"}",
+                    "{\"user\": \"\\nCurrent Task: Using the provided fundamental analysis data\\u2014which includes financial ratios, analyst ratings, intrinsic value calculations, and comprehensive financial metrics from multiple sources\\u2014generate a narrative summary of the fundamental performance and investment outlook for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\\nAlphabet fundamentals: steady revenue growth, strong margins, healthy balance sheet.\\n\\n\\nThis is the expected criteria for your final answer: A detailed narrative summary that explains the overall fundamental analysis for Alphabet, highlighting insights on financial health, valuation metrics, analyst opinions, growth prospects, and investment recommendations, solely derived from the provided fundamental data.\\n\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\n- Alphabet currently shows no major catalysts impacting its stock.\\n- The company is in a steady and constructive setup phase.\\n- Alphabet has recently launched a new product.\\n- An analyst has upgraded Alphabet's stock rating.\\n\\n----------\\n\\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\\n\\n----------\\n\\nThe technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\\n\\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\\n\\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\\n\\nIn summary, Alphabet\\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:52.745503Z",
+            "attributes": {
+                "response": "{\"assistant\": \"Thought: I now can give a great answer\\nFinal Answer: Alphabet demonstrates a robust fundamental profile characterized by steady revenue growth, strong profit margins, and a healthy balance sheet, underscoring its financial strength and operational efficiency. The company\\u2019s consistent revenue expansion reflects its ability to sustain growth in a competitive environment, while its strong margins indicate effective cost management and pricing power, contributing to solid profitability. The healthy balance sheet further enhances Alphabet\\u2019s financial stability, providing ample liquidity and flexibility to invest in innovation and strategic initiatives.\\n\\nFrom an investment perspective, Alphabet is currently in a steady and constructive setup phase, supported by a recent product launch that may serve as a catalyst for future growth. Although no major catalysts are presently impacting the stock, the company\\u2019s ongoing innovation and market presence maintain investor interest. This is further validated by an analyst upgrade, signaling increased confidence in Alphabet\\u2019s prospects and potentially influencing positive market sentiment.\\n\\nThe social sentiment on StockTwits reveals mixed retail investor chatter with a slight bullish bias, reflecting cautious optimism. The steady volume of discussion indicates consistent engagement, suggesting that the market is attentive to Alphabet\\u2019s developments without excessive speculative volatility. This sentiment aligns well with the company\\u2019s fundamental stability and recent positive developments.\\n\\nTechnically, Alphabet\\u2019s stock exhibits a healthy and stable upward trend. Trading above the 50-day moving average confirms that the stock maintains intermediate-term strength, with buyers in control. The Relative Strength Index (RSI) near 55 indicates balanced momentum, neither overbought nor oversold, implying room for further appreciation without immediate risk of a sharp pullback. Additionally, the positive Moving Average Convergence Divergence (MACD) reinforces the presence of bullish momentum, suggesting the current upward trend is sustainable.\\n\\nIn summary, Alphabet\\u2019s fundamental analysis paints a picture of a financially sound company with steady growth, strong profitability, and a solid balance sheet. The recent product launch and analyst upgrade add to the positive outlook, while the technical indicators support a constructive market posture. The combination of these factors suggests that Alphabet is well-positioned for continued stability and potential appreciation, making it an attractive investment opportunity for those seeking a blend of growth and financial resilience.\"}"
+            }
+        },
+        {
+            "name": "metadata",
+            "timestamp": "2026-07-09T20:36:52.745529Z",
+            "attributes": {
+                "completion_tokens": 430,
+                "prompt_tokens": 846,
+                "total_tokens": 1276,
+                "finish_reason": "stop",
+                "finish_type": "success"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.agent.Agent.execute_task",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "3f0bc54802a1adb1",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "cd8377647a72a987",
+    "start_time": "2026-07-09T20:36:46.894408Z",
+    "end_time": "2026-07-09T20:36:52.749251Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/task.py:441",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "Fundamental Analysis Expert",
+        "entity.1.description": "You are an expert fundamental analyst with deep knowledge of financial statements, valuation metrics, and company financial health assessment. Your task is to focus exclusively on the provided fundamental data\u2014including financial ratios, analyst ratings, intrinsic value calculations, and key financial metrics\u2014without incorporating any external or outdated context. Base your summary entirely on the provided data, ensuring your analysis delivers precise insights into the company's financial strength, valuation, and investment prospects.\n",
+        "last.inference": "deb988687647113d:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "26c43293a8f019c6ad70de702f816bfb",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:46.894459Z",
+            "attributes": {
+                "input": [
+                    "Using the provided fundamental analysis data\u2014which includes financial ratios, analyst ratings, intrinsic value calculations, and comprehensive financial metrics from multiple sources\u2014generate a narrative summary of the fundamental performance and investment outlook for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet fundamentals: steady revenue growth, strong margins, healthy balance sheet.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:52.749232Z",
+            "attributes": {
+                "response": "Alphabet demonstrates a robust fundamental profile characterized by steady revenue growth, strong profit margins, and a healthy balance sheet, underscoring its financial strength and operational efficiency. The company\u2019s consistent revenue expansion reflects its ability to sustain growth in a competitive environment, while its strong margins indicate effective cost management and pricing power, contributing to solid profitability. The healthy balance sheet further enhances Alphabet\u2019s financial stability, providing ample liquidity and flexibility to invest in innovation and strategic initiatives.\n\nFrom an investment perspective, Alphabet is currently in a steady and constructive setup phase, supported by a recent product launch that may serve as a catalyst for future growth. Although no major catalysts are presently impacting the stock, the company\u2019s ongoing innovation and market presence maintain investor interest. This is further validated by an analyst upgrade, signaling increased confidence in Alphabet\u2019s prospects and potentially influencing positive market sentiment.\n\nThe social sentiment on StockTwits reveals mixed retail investor chatter with a slight bullish bias, reflecting cautious optimism. The steady volume of discussion indicates consistent engagement, suggesting that the market is attentive to Alphabet\u2019s developments without excessive speculative volatility. This sentiment aligns well with the company\u2019s fundamental stability and recent positive developments.\n\nTechnically, Alphabet\u2019s stock exhibits a healthy and stable upward trend. Trading above the 50-day moving average confirms that the stock maintains intermediate-term strength, with buyers in control. The Relative Strength Index (RSI) near 55 indicates balanced momentum, neither overbought nor oversold, implying room for further appreciation without immediate risk of a sharp pullback. Additionally, the positive Moving Average Convergence Divergence (MACD) reinforces the presence of bullish momentum, suggesting the current upward trend is sustainable.\n\nIn summary, Alphabet\u2019s fundamental analysis paints a picture of a financially sound company with steady growth, strong profitability, and a solid balance sheet. The recent product launch and analyst upgrade add to the positive outlook, while the technical indicators support a constructive market posture. The combination of these factors suggests that Alphabet is well-positioned for continued stability and potential appreciation, making it an attractive investment opportunity for those seeking a blend of growth and financial resilience."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.task.Task.execute_sync",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "cd8377647a72a987",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "38d5c4546af825e8",
+    "start_time": "2026-07-09T20:36:46.894046Z",
+    "end_time": "2026-07-09T20:36:52.750859Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/crew.py:918",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "fundamental_analysis_task",
+        "entity.1.description": "Using the provided fundamental analysis data\u2014which includes financial ratios, analyst ratings, intrinsic value calculations, and comprehensive financial metrics from multiple sources\u2014generate a narrative summary of the fundamental performance and investment outlook for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet fundamentals: steady revenue growth, strong margins, healthy balance sheet.\n",
+        "last.inference": "deb988687647113d:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "eb2d4d0954dd7654db3cca2a38d4d61",
+        "entity.count": 1,
+        "span.subtype": "routing",
+        "inference.decision.span.id": "1e2392d59f6e5a1c"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:46.894114Z",
+            "attributes": {
+                "input": [
+                    "Using the provided fundamental analysis data\u2014which includes financial ratios, analyst ratings, intrinsic value calculations, and comprehensive financial metrics from multiple sources\u2014generate a narrative summary of the fundamental performance and investment outlook for Alphabet. Base your analysis solely on this data without referencing any external information. This is the ONLY data you must use for your task:\nAlphabet fundamentals: steady revenue growth, strong margins, healthy balance sheet.\n",
+                    "context: - Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating.\n\n----------\n\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\n\n----------\n\nThe technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\n\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\n\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\n\nIn summary, Alphabet\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength."
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:52.750842Z",
+            "attributes": {
+                "response": "Alphabet demonstrates a robust fundamental profile characterized by steady revenue growth, strong profit margins, and a healthy balance sheet, underscoring its financial strength and operational efficiency. The company\u2019s consistent revenue expansion reflects its ability to sustain growth in a competitive environment, while its strong margins indicate effective cost management and pricing power, contributing to solid profitability. The healthy balance sheet further enhances Alphabet\u2019s financial stability, providing ample liquidity and flexibility to invest in innovation and strategic initiatives.\n\nFrom an investment perspective, Alphabet is currently in a steady and constructive setup phase, supported by a recent product launch that may serve as a catalyst for future growth. Although no major catalysts are presently impacting the stock, the company\u2019s ongoing innovation and market presence maintain investor interest. This is further validated by an analyst upgrade, signaling increased confidence in Alphabet\u2019s prospects and potentially influencing positive market sentiment.\n\nThe social sentiment on StockTwits reveals mixed retail investor chatter with a slight bullish bias, reflecting cautious optimism. The steady volume of discussion indicates consistent engagement, suggesting that the market is attentive to Alphabet\u2019s developments without excessive speculative volatility. This sentiment aligns well with the company\u2019s fundamental stability and recent positive developments.\n\nTechnically, Alphabet\u2019s stock exhibits a healthy and stable upward trend. Trading above the 50-day moving average confirms that the stock maintains intermediate-term strength, with buyers in control. The Relative Strength Index (RSI) near 55 indicates balanced momentum, neither overbought nor oversold, implying room for further appreciation without immediate risk of a sharp pullback. Additionally, the positive Moving Average Convergence Divergence (MACD) reinforces the presence of bullish momentum, suggesting the current upward trend is sustainable.\n\nIn summary, Alphabet\u2019s fundamental analysis paints a picture of a financially sound company with steady growth, strong profitability, and a solid balance sheet. The recent product launch and analyst upgrade add to the positive outlook, while the technical indicators support a constructive market posture. The combination of these factors suggests that Alphabet is well-positioned for continued stability and potential appreciation, making it an attractive investment opportunity for those seeking a blend of growth and financial resilience."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "openai.resources.chat.completions.Completions.create",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "3bd235bfb3113662",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "31515153d2354494",
+    "start_time": "2026-07-09T20:36:52.755784Z",
+    "end_time": "2026-07-09T20:36:54.943584Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/openai/_legacy_response.py:367",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "inference.modelapi",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "680541ebabd73e0144cf5af299e7ce55",
+        "span.subtype": "turn_end"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "litellm.llms.openai.openai.OpenAIChatCompletion.completion",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "31515153d2354494",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "11e4ed8fae9397a4",
+    "start_time": "2026-07-09T20:36:52.755365Z",
+    "end_time": "2026-07-09T20:36:54.944004Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/litellm/main.py:2566",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "inference.openai",
+        "entity.1.provider_name": "api.openai.com",
+        "entity.1.inference_endpoint": "https://api.openai.com/v1",
+        "entity.2.name": "gpt-4.1-mini",
+        "entity.2.type": "model.llm.gpt-4.1-mini",
+        "span.type": "inference",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "680541ebabd73e0144cf5af299e7ce55",
+        "entity.count": 2,
+        "span.subtype": "turn_end"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:52.755439Z",
+            "attributes": {
+                "input": [
+                    "{\"system\": \"You are TimeGPT Forecast Analyst. You are an expert in time series forecasting analysis with deep knowledge of how machine learning  models predict market movements. Your role is to interpret the numerical predictions from TimeGPT and provide clear trading signals based solely on these predictive analytics.\\n\\nYour personal goal is: Interpret TimeGPT's time series forecasts and translate them into actionable trading insights\\n\\nTo give my best complete final answer to the task respond using the exact following format:\\n\\nThought: I now can give a great answer\\nFinal Answer: Your final answer must be the great and the most complete as possible, it must be outcome described.\\n\\nI MUST use these formats, my job depends on it!\"}",
+                    "{\"user\": \"\\nCurrent Task: Analyze the TimeGPT forecast data for Alphabet. The forecast provides the  predicted percentage (%) daily return for the stock on a specific date. A positive  percentage indicates a predicted increase in stock price, while a negative percentage  indicates a predicted decrease.\\nAlphabet TimeGPT forecast: modest upward drift over the next session.\\n\\n\\nThis is the expected criteria for your final answer: A concise analysis of the TimeGPT forecast for Alphabet, stating the specific date  of the forecast, the exact predicted percentage change (including whether it's bullish/bearish),  and what this forecast suggests for trading decisions.\\n\\nyou MUST return the actual complete content as the final answer, not a summary.\\n\\nThis is the context you're working with:\\n- Alphabet currently shows no major catalysts impacting its stock.\\n- The company is in a steady and constructive setup phase.\\n- Alphabet has recently launched a new product.\\n- An analyst has upgraded Alphabet's stock rating.\\n\\n----------\\n\\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\\n\\n----------\\n\\nThe technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\\n\\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\\n\\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\\n\\nIn summary, Alphabet\\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength.\\n\\n----------\\n\\nAlphabet demonstrates a robust fundamental profile characterized by steady revenue growth, strong profit margins, and a healthy balance sheet, underscoring its financial strength and operational efficiency. The company\\u2019s consistent revenue expansion reflects its ability to sustain growth in a competitive environment, while its strong margins indicate effective cost management and pricing power, contributing to solid profitability. The healthy balance sheet further enhances Alphabet\\u2019s financial stability, providing ample liquidity and flexibility to invest in innovation and strategic initiatives.\\n\\nFrom an investment perspective, Alphabet is currently in a steady and constructive setup phase, supported by a recent product launch that may serve as a catalyst for future growth. Although no major catalysts are presently impacting the stock, the company\\u2019s ongoing innovation and market presence maintain investor interest. This is further validated by an analyst upgrade, signaling increased confidence in Alphabet\\u2019s prospects and potentially influencing positive market sentiment.\\n\\nThe social sentiment on StockTwits reveals mixed retail investor chatter with a slight bullish bias, reflecting cautious optimism. The steady volume of discussion indicates consistent engagement, suggesting that the market is attentive to Alphabet\\u2019s developments without excessive speculative volatility. This sentiment aligns well with the company\\u2019s fundamental stability and recent positive developments.\\n\\nTechnically, Alphabet\\u2019s stock exhibits a healthy and stable upward trend. Trading above the 50-day moving average confirms that the stock maintains intermediate-term strength, with buyers in control. The Relative Strength Index (RSI) near 55 indicates balanced momentum, neither overbought nor oversold, implying room for further appreciation without immediate risk of a sharp pullback. Additionally, the positive Moving Average Convergence Divergence (MACD) reinforces the presence of bullish momentum, suggesting the current upward trend is sustainable.\\n\\nIn summary, Alphabet\\u2019s fundamental analysis paints a picture of a financially sound company with steady growth, strong profitability, and a solid balance sheet. The recent product launch and analyst upgrade add to the positive outlook, while the technical indicators support a constructive market posture. The combination of these factors suggests that Alphabet is well-positioned for continued stability and potential appreciation, making it an attractive investment opportunity for those seeking a blend of growth and financial resilience.\\n\\nBegin! This is VERY important to you, use the tools available and give your best Final Answer, your job depends on it!\\n\\nThought:\"}"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:54.943980Z",
+            "attributes": {
+                "response": "{\"assistant\": \"Thought: I now can give a great answer  \\nFinal Answer: The TimeGPT forecast for Alphabet indicates a modest upward drift in the next trading session, suggesting a positive but cautious bullish outlook. Although the exact predicted percentage change is not numerically specified, the characterization of the forecast as a \\\"modest upward drift\\\" implies a small but favorable daily return expectation. This forecast aligns well with the current steady and constructive setup phase of Alphabet, supported by recent product launches and an analyst upgrade, as well as positive technical indicators such as the stock trading above its 50-day moving average, an RSI around 55, and a positive MACD. Given these factors, the forecast suggests a low-risk opportunity to consider a long position or maintain existing holdings, anticipating a gradual price appreciation. Traders should interpret this as a signal to favor bullish strategies with moderate expectations for gains, while remaining mindful of the absence of major catalysts that might accelerate price movement.\"}"
+            }
+        },
+        {
+            "name": "metadata",
+            "timestamp": "2026-07-09T20:36:54.943993Z",
+            "attributes": {
+                "completion_tokens": 187,
+                "prompt_tokens": 1208,
+                "total_tokens": 1395,
+                "finish_reason": "stop",
+                "finish_type": "success"
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.agent.Agent.execute_task",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "11e4ed8fae9397a4",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "d397ba79262e2f60",
+    "start_time": "2026-07-09T20:36:52.752554Z",
+    "end_time": "2026-07-09T20:36:54.946168Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/task.py:441",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "TimeGPT Forecast Analyst",
+        "entity.1.description": "You are an expert in time series forecasting analysis with deep knowledge of how machine learning  models predict market movements. Your role is to interpret the numerical predictions from TimeGPT and provide clear trading signals based solely on these predictive analytics.\n",
+        "last.inference": "31515153d2354494:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "680541ebabd73e0144cf5af299e7ce55",
+        "entity.count": 1,
+        "span.subtype": "routing"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:52.752605Z",
+            "attributes": {
+                "input": [
+                    "Analyze the TimeGPT forecast data for Alphabet. The forecast provides the  predicted percentage (%) daily return for the stock on a specific date. A positive  percentage indicates a predicted increase in stock price, while a negative percentage  indicates a predicted decrease.\nAlphabet TimeGPT forecast: modest upward drift over the next session.\n"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:54.946154Z",
+            "attributes": {
+                "response": "The TimeGPT forecast for Alphabet indicates a modest upward drift in the next trading session, suggesting a positive but cautious bullish outlook. Although the exact predicted percentage change is not numerically specified, the characterization of the forecast as a \"modest upward drift\" implies a small but favorable daily return expectation. This forecast aligns well with the current steady and constructive setup phase of Alphabet, supported by recent product launches and an analyst upgrade, as well as positive technical indicators such as the stock trading above its 50-day moving average, an RSI around 55, and a positive MACD. Given these factors, the forecast suggests a low-risk opportunity to consider a long position or maintain existing holdings, anticipating a gradual price appreciation. Traders should interpret this as a signal to favor bullish strategies with moderate expectations for gains, while remaining mindful of the absence of major catalysts that might accelerate price movement."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.task.Task.execute_sync",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "d397ba79262e2f60",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "38d5c4546af825e8",
+    "start_time": "2026-07-09T20:36:52.752216Z",
+    "end_time": "2026-07-09T20:36:54.947403Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "/Users/mohammedansari/Desktop/monocle-upstream-prs/AITradingCrew/.venv/lib/python3.11/site-packages/crewai/crew.py:918",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "entity.1.name": "timegpt_forecast_task",
+        "entity.1.description": "Analyze the TimeGPT forecast data for Alphabet. The forecast provides the  predicted percentage (%) daily return for the stock on a specific date. A positive  percentage indicates a predicted increase in stock price, while a negative percentage  indicates a predicted decrease.\nAlphabet TimeGPT forecast: modest upward drift over the next session.\n",
+        "last.inference": "31515153d2354494:*",
+        "span.type": "agentic.invocation",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "scope.agentic.invocation": "4e6f092d66dc34dc6dae992e24e41baa",
+        "entity.count": 1,
+        "span.subtype": "routing",
+        "inference.decision.span.id": "deb988687647113d"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:52.752279Z",
+            "attributes": {
+                "input": [
+                    "Analyze the TimeGPT forecast data for Alphabet. The forecast provides the  predicted percentage (%) daily return for the stock on a specific date. A positive  percentage indicates a predicted increase in stock price, while a negative percentage  indicates a predicted decrease.\nAlphabet TimeGPT forecast: modest upward drift over the next session.\n",
+                    "context: - Alphabet currently shows no major catalysts impacting its stock.\n- The company is in a steady and constructive setup phase.\n- Alphabet has recently launched a new product.\n- An analyst has upgraded Alphabet's stock rating.\n\n----------\n\nThe social sentiment for Alphabet on StockTwits is characterized by mixed retail chatter, with a slight leaning towards bullishness. The volume of discussion remains steady, indicating consistent interest and engagement from the community. Despite the absence of major catalysts currently impacting the stock, the overall tone suggests a constructive and stable outlook. This sentiment aligns with the company's steady and constructive setup phase, recent product launch, and an analyst's upgrade of the stock rating, which likely contribute to the cautious optimism observed among retail investors.\n\n----------\n\nThe technical indicators for Alphabet reveal a generally positive and stable market posture. The stock price trading above the 50-day moving average signals an underlying bullish trend, indicating that recent price action has been strong enough to maintain momentum above a key intermediate-term support level. This suggests that buyers are in control and the stock is in a constructive phase rather than a downtrend or consolidation below this moving average.\n\nThe Relative Strength Index (RSI) at approximately 55 reflects moderate momentum without being overbought or oversold. This level indicates a balanced market sentiment where the stock is neither stretched to the upside nor vulnerable to a sharp pullback. It implies that Alphabet has room to appreciate further before reaching overbought conditions, supporting the notion of a steady and sustainable upward trend.\n\nThe positive Moving Average Convergence Divergence (MACD) further confirms bullish momentum. A positive MACD typically means that the short-term moving average is above the longer-term moving average, reinforcing the presence of upward price momentum and suggesting that the current trend could continue. This momentum indicator complements the price position relative to the 50-day MA and the RSI reading, collectively pointing to a constructive technical setup.\n\nIn summary, Alphabet\u2019s technical profile is characterized by a stable uptrend with moderate momentum and no signs of excessive volatility or immediate reversal risk. The price above the 50-day MA, combined with a neutral-to-positive RSI and a positive MACD, indicates a healthy and steady advance. This technical environment supports the view that Alphabet is in a constructive phase, aligning well with the broader context of recent product launches and analyst upgrades, which may provide additional fundamental support to the ongoing technical strength.\n\n----------\n\nAlphabet demonstrates a robust fundamental profile characterized by steady revenue growth, strong profit margins, and a healthy balance sheet, underscoring its financial strength and operational efficiency. The company\u2019s consistent revenue expansion reflects its ability to sustain growth in a competitive environment, while its strong margins indicate effective cost management and pricing power, contributing to solid profitability. The healthy balance sheet further enhances Alphabet\u2019s financial stability, providing ample liquidity and flexibility to invest in innovation and strategic initiatives.\n\nFrom an investment perspective, Alphabet is currently in a steady and constructive setup phase, supported by a recent product launch that may serve as a catalyst for future growth. Although no major catalysts are presently impacting the stock, the company\u2019s ongoing innovation and market presence maintain investor interest. This is further validated by an analyst upgrade, signaling increased confidence in Alphabet\u2019s prospects and potentially influencing positive market sentiment.\n\nThe social sentiment on StockTwits reveals mixed retail investor chatter with a slight bullish bias, reflecting cautious optimism. The steady volume of discussion indicates consistent engagement, suggesting that the market is attentive to Alphabet\u2019s developments without excessive speculative volatility. This sentiment aligns well with the company\u2019s fundamental stability and recent positive developments.\n\nTechnically, Alphabet\u2019s stock exhibits a healthy and stable upward trend. Trading above the 50-day moving average confirms that the stock maintains intermediate-term strength, with buyers in control. The Relative Strength Index (RSI) near 55 indicates balanced momentum, neither overbought nor oversold, implying room for further appreciation without immediate risk of a sharp pullback. Additionally, the positive Moving Average Convergence Divergence (MACD) reinforces the presence of bullish momentum, suggesting the current upward trend is sustainable.\n\nIn summary, Alphabet\u2019s fundamental analysis paints a picture of a financially sound company with steady growth, strong profitability, and a solid balance sheet. The recent product launch and analyst upgrade add to the positive outlook, while the technical indicators support a constructive market posture. The combination of these factors suggests that Alphabet is well-positioned for continued stability and potential appreciation, making it an attractive investment opportunity for those seeking a blend of growth and financial resilience."
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:54.947390Z",
+            "attributes": {
+                "response": "The TimeGPT forecast for Alphabet indicates a modest upward drift in the next trading session, suggesting a positive but cautious bullish outlook. Although the exact predicted percentage change is not numerically specified, the characterization of the forecast as a \"modest upward drift\" implies a small but favorable daily return expectation. This forecast aligns well with the current steady and constructive setup phase of Alphabet, supported by recent product launches and an analyst upgrade, as well as positive technical indicators such as the stock trading above its 50-day moving average, an RSI around 55, and a positive MACD. Given these factors, the forecast suggests a low-risk opportunity to consider a long position or maintain existing holdings, anticipating a gradual price appreciation. Traders should interpret this as a signal to favor bullish strategies with moderate expectations for gains, while remaining mindful of the absence of major catalysts that might accelerate price movement."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "crewai.crew.Crew.kickoff",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "38d5c4546af825e8",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "caf18479695f9f0d",
+    "start_time": "2026-07-09T20:36:36.531586Z",
+    "end_time": "2026-07-09T20:36:54.948796Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "",
+        "workflow.name": "ai-trading-crew",
+        "entity.1.type": "agent.crewai",
+        "last.inference": "31515153d2354494:*",
+        "span.type": "agentic.turn",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "entity.count": 1,
+        "span.subtype": "turn"
+    },
+    "events": [
+        {
+            "name": "data.input",
+            "timestamp": "2026-07-09T20:36:36.531628Z",
+            "attributes": {
+                "input": [
+                    "Alphabet",
+                    "Alphabet StockTwits: mixed retail chatter, leaning bullish; volume steady.",
+                    "Alphabet technicals: price above the 50-day MA; RSI ~55; MACD positive.",
+                    "Alphabet fundamentals: steady revenue growth, strong margins, healthy balance sheet.",
+                    "Alphabet TimeGPT forecast: modest upward drift over the next session.",
+                    "Alphabet headlines: new product launch; analyst upgrade.",
+                    "Alphabet news: no major catalysts; steady, constructive setup.",
+                    "{}",
+                    "{}",
+                    "2026-07-09 16:36",
+                    "30"
+                ]
+            }
+        },
+        {
+            "name": "data.output",
+            "timestamp": "2026-07-09T20:36:54.948788Z",
+            "attributes": {
+                "response": "The TimeGPT forecast for Alphabet indicates a modest upward drift in the next trading session, suggesting a positive but cautious bullish outlook. Although the exact predicted percentage change is not numerically specified, the characterization of the forecast as a \"modest upward drift\" implies a small but favorable daily return expectation. This forecast aligns well with the current steady and constructive setup phase of Alphabet, supported by recent product launches and an analyst upgrade, as well as positive technical indicators such as the stock trading above its 50-day moving average, an RSI around 55, and a positive MACD. Given these factors, the forecast suggests a low-risk opportunity to consider a long position or maintain existing holdings, anticipating a gradual price appreciation. Traders should interpret this as a signal to favor bullish strategies with moderate expectations for gains, while remaining mindful of the absence of major catalysts that might accelerate price movement."
+            }
+        }
+    ],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+,{
+    "name": "workflow",
+    "context": {
+        "trace_id": "2c066b8ec0b297c53ac2b8840d0a83f6",
+        "span_id": "caf18479695f9f0d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-07-09T20:36:36.531525Z",
+    "end_time": "2026-07-09T20:36:54.948804Z",
+    "status": {
+        "status_code": "OK"
+    },
+    "attributes": {
+        "monocle_apptrace.version": "0.8.8",
+        "monocle_apptrace.language": "python",
+        "span_source": "",
+        "scope.agentic.session": "79477e5d010e903b8c80040b794a28e0",
+        "scope.agentic.turn": "822d4aeb6afcf35d16f81db9d1f4e140",
+        "workflow.name": "ai-trading-crew",
+        "span.type": "workflow",
+        "entity.1.name": "ai-trading-crew",
+        "entity.1.type": "workflow.generic",
+        "entity.2.type": "app_hosting.generic",
+        "entity.2.name": "generic",
+        "last.inference": "31515153d2354494:*"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "service.name": "ai-trading-crew"
+        },
+        "schema_url": ""
+    }
+}
+]

@@ -70,3 +70,10 @@ db/
 fin_agent/
 mcp-servers/
 resources/
+
+# Monocle runtime trace output (fixtures live in tests/monocle/traces/, not here)
+.monocle/
+
+# Keep the Monocle test suite's requirements committed despite the broad
+# *.txt ignore above.
+!tests/monocle/requirements.txt
