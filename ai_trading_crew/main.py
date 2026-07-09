@@ -6,6 +6,8 @@ import warnings
 import pytz
 import pandas as pd
 import datetime
+from monocle_apptrace import setup_monocle_telemetry
+setup_monocle_telemetry(workflow_name="ai-trading-crew", monocle_exporters_list="file")
 from ai_trading_crew.config import settings
 from ai_trading_crew.analysts.market_overview import HistoricalMarketFetcher
 from ai_trading_crew.market_overview_agents import MarketOverviewAnalyst
